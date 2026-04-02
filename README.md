@@ -1,3 +1,5 @@
+An application for expense track.The design is minimalist with a clear layout, making it user-friendly.
+
 An application that helps users monitor and categorize their spending.
 User can add expense items to a logbook with a title, category, amount, date, and description.
 User can modify or delete an expense item.
