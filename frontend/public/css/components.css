@@ -1,0 +1,147 @@
+.container {
+  max-width: 1300px;
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(520px, 1.6fr) minmax(320px, 1fr);
+  padding: 20px;
+  gap: 16px;
+  align-items: start;
+  margin: 0 auto;
+}
+
+.add-expense {
+  background: #ffffff;
+  padding: 30px;
+  padding-right: 30px;
+  border-radius: 16px;
+  flex: 1 1 300px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  min-width: 280px;
+}
+
+.summary {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.recent-expense {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 16px;
+  min-width: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  overflow-x: auto;
+}
+
+.add-expense button{
+  background: #0071e3;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  size: 1cm;
+}
+
+
+.button:hover {
+  background: #005bb5;
+  transform: translateY(-0.5px);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.add-expense input {
+  display: block;
+  width: 100%;
+  max-width: none;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+textarea.input-field {
+  min-height: 90px;
+  resize: vertical;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+@media (max-width: 1100px) {
+  .container {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .summary {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.expense-by-category {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.monthly-trends {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.category-legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: 280px;
+}
+
+.expense-by-category canvas,
+.monthly-trends canvas {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.legend-color {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.monthly-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: 320px;
+  font-size: 14px;
+  color: #1d1d1f;
+}
+
+.monthly-list li {
+  margin-bottom: 6px;
+}

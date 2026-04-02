@@ -1,0 +1,243 @@
+.container {
+  width: min(1280px, 94%);
+  margin: 0 auto;
+  padding: 24px 0 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.add-expense,
+.recent-expense,
+.summary {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(24, 32, 56, 0.08);
+}
+
+.summary {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+#SummaryCharts,
+#TotalAmount {
+  min-width: 0;
+}
+
+.app-button {
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  cursor: pointer;
+  transition: border-color 0.25s, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.app-button:hover {
+  border-color: #646cff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(24, 32, 56, 0.16);
+}
+
+
+.app-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.app-button_1 {
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  cursor: pointer;
+  transition: border-color 0.25s, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.app-button_1:hover {
+  border-color: #770000;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(24, 32, 56, 0.16);
+}
+
+.recent-expense__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recent-expense li {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.recent-expense__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+  flex-shrink: 0;
+  justify-self: end;
+}
+
+.recent-expense li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.recent-expense__content {
+  flex: 1 1 180px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.recent-expense__table {
+  margin-bottom: 8px;
+}
+
+.recent-expense__header {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.recent-expense__header {
+  font-size: 0.85em;
+  font-weight: 700;
+  color: #111827;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.recent-expense__header-actions {
+  text-align: right;
+}
+
+.recent-expense__row {
+  display: contents;
+}
+
+.recent-expense__cell {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-size: 0.9em;
+}
+
+.recent-expense__header span,
+.recent-expense__cell {
+  text-align: center;
+}
+
+.recent-expense__cell input {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 0.25em 0.4em;
+  font-size: 0.9em;
+  text-align: center;
+}
+
+.recent-expense__delete-button {
+  background-color: #770000;
+  border: 1px solid transparent;
+  padding: 0.3em 0.7em;
+  font-size: 0.8em;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 4px 7px;
+  border-radius: 7px;
+}
+.recent-expense__delete-button:hover {
+  background-color: #930202;
+}
+
+.recent-expense__edit-button {
+  background-color: #2053e1;
+  border: 1px solid transparent;
+  padding: 0.3em 0.7em;
+  font-size: 0.8em;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 4px 7px;
+  border-radius: 7px;
+}
+.recent-expense__edit-button:hover {
+  background-color: #304fff;
+}
+
+
+@media (max-width: 1100px) {
+  .container {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+
+  .recent-expense li {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+  }
+
+  .recent-expense__header {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .recent-expense__table {
+    display: none;
+  }
+
+  .recent-expense__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    grid-column: 1 / -1;
+  }
+
+  .recent-expense__row .recent-expense__cell:nth-child(1)::before {
+    content: 'Title: ';
+    font-weight: 600;
+  }
+  .recent-expense__row .recent-expense__cell:nth-child(2)::before {
+    content: 'Category: ';
+    font-weight: 600;
+  }
+  .recent-expense__row .recent-expense__cell:nth-child(3)::before {
+    content: 'Amount: ';
+    font-weight: 600;
+  }
+  .recent-expense__row .recent-expense__cell:nth-child(4)::before {
+    content: 'Date: ';
+    font-weight: 600;
+  }
+  .recent-expense__row .recent-expense__cell:nth-child(5)::before {
+    content: 'Description: ';
+    font-weight: 600;
+  }
+
+}
